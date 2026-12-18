@@ -105,6 +105,8 @@ def getPointOnLine(
 
 
 def _iterTween(startX, startY, endX, endY, intervalSize, tweeningFunc, *args):
+    if intervalSize <= 0:
+        raise ValueError('intervalSize must be positive')
     ti = tweeningFunc(0.0, *args)
     yield (((endX - startX) * ti) + startX, ((endY - startY) * ti) + startY)
 

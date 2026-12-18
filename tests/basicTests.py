@@ -125,6 +125,12 @@ class TestAll(unittest.TestCase, CustomAssertions):
                     func(input)
         """
 
+    def test_non_positive_interval(self):
+        for step in (0, -0.1):
+            for tween in (pytweening.iterLinear, pytweening.iterEaseInQuad):
+                with self.assertRaises(ValueError):
+                    next(tween(0, 0, 100, 100, step))
+
     def test_iterators(self):
         # Basic test that just calls the iterators and gets all their values in a list:
         list(pytweening.iterLinear(0, 0, 100, 100, 0.01))
