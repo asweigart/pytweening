@@ -125,6 +125,18 @@ class TestAll(unittest.TestCase, CustomAssertions):
                     func(input)
         """
 
+    def test_iterator_endpoint(self):
+        for steps in (24, 90, 120, 144, 240):
+            points = list(pytweening.iterLinear(0, 0, 1, 1, 1.0 / steps))
+            self.assertEqual(len(points), steps + 1)
+            self.assertEqual(points[-1], (1, 1))
+            self.assertAlmostEqual(points[-2][0], (steps - 1) / steps)
+
+        points = list(pytweening.iterLinear(0, 0, 1, 1, 0.3))
+        self.assertEqual(len(points), 5)
+        self.assertAlmostEqual(points[-2][0], 0.9)
+        self.assertEqual(points[-1], (1, 1))
+
     def test_iterators(self):
         # Basic test that just calls the iterators and gets all their values in a list:
         list(pytweening.iterLinear(0, 0, 100, 100, 0.01))

@@ -108,13 +108,15 @@ def _iterTween(startX, startY, endX, endY, intervalSize, tweeningFunc, *args):
     ti = tweeningFunc(0.0, *args)
     yield (((endX - startX) * ti) + startX, ((endY - startY) * ti) + startY)
 
+    step = 1
     n = intervalSize
 
     # The weird number is to prevent 0.999999 from being used in addition to 1.0 at the end of the function (i.e. rounding error prevention):
     while n + 1.1102230246251565e-16 < 1.0:
         ti = tweeningFunc(n, *args)
         yield (((endX - startX) * ti) + startX, ((endY - startY) * ti) + startY)
-        n += intervalSize
+        step += 1
+        n = step * intervalSize
 
     ti = tweeningFunc(1.0, *args)
     yield (((endX - startX) * ti) + startX, ((endY - startY) * ti) + startY)
