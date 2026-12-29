@@ -101,6 +101,14 @@ class TestAll(unittest.TestCase, CustomAssertions):
             self.assertFuncValue(func,   1, 1, name, delta=delta)
             self.assertFuncValue(func, 1.0, 1, name, delta=delta)
 
+    def test_elastic_endpoints(self):
+        points = list(pytweening.iterEaseOutElastic(0, 0, 2048, 0, 0.5))
+        self.assertEqual(points[-1], (2048, 0))
+        self.assertTrue(points[1][0] > 2048)
+        for func in (pytweening.easeInElastic, pytweening.easeOutElastic, pytweening.easeInOutElastic):
+            self.assertEqual(func(0.0), 0.0)
+            self.assertEqual(func(1.0), 1.0)
+
     def test_halfway(self):
         # Check that all the easeInOut* functions are halfway when passed 0.5.
         delta = 2 ** -15  # i.e. VERY small
