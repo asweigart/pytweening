@@ -696,6 +696,8 @@ def easeOutElastic(
       (float) The line progress, starting at 0.0 and ending at 1.0. Suitable for passing to getPointOnLine().
     """
 
+    if n == 0 or n == 1:
+        return n
     if amplitude < 1:
         amplitude = 1
         s = period / 4
